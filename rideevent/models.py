@@ -31,6 +31,15 @@ class RideEvent(models.Model):
     class Meta:
         db_table = "ride_events"
 
+        indexes = [
+            models.Index(
+                fields=[
+                    "id_ride",
+                    "created_at"
+                ]
+            )
+        ]
+
 
     def __str__(self):
         return self.description
