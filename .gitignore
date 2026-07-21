@@ -1,2 +1,6 @@
+# Databases
 db.sqlite3
-migrations
+
+# Python Cache
+**/__pycache__/
+*.pyc
