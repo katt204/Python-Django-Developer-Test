@@ -1,16 +1,13 @@
 from rest_framework.viewsets import ModelViewSet
-from rest_framework.permissions import IsAuthenticated
+
+from user.permissions import IsAdminRole
 
 from .models import RideEvent
 from .serializers import RideEventSerializer
 
 
 class RideEventViewSet(ModelViewSet):
-
-    queryset = RideEvent.objects.all()
-
+    queryset = RideEvent.objects.select_related("id_ride").all().order_by("-created_at")
     serializer_class = RideEventSerializer
-
-    permission_classes = [
-        IsAuthenticated
-    ]
+    permission_classes = [IsAdminRole]
+    filterset_fields = ["id_ride"]

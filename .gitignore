@@ -1,6 +1,13 @@
 # Databases
 db.sqlite3
 
+# Environment
+.env
+
 # Python Cache
 **/__pycache__/
 *.pyc
+
+# Virtualenv
+venv/
+.venv/
