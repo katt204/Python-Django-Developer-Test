@@ -31,12 +31,6 @@ ALLOWED_HOSTS = []
 
 # Application definition
 
-REST_FRAMEWORK = {
-    "DEFAULT_AUTHENTICATION_CLASSES": [
-        "user.authentication.CustomAuthentication"
-    ],
-}
-
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
