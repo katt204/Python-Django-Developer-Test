@@ -1,11 +1,18 @@
-from django.urls import path
-from .views import ride_list_page
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+
+from .views import RideViewSet
+
+
+router = DefaultRouter()
+
+router.register(
+    "rides",
+    RideViewSet,
+    basename="rides"
+)
 
 
 urlpatterns = [
-    path(
-        "rides-page/",
-        ride_list_page,
-        name="ride-page"
-    )
+    path("", include(router.urls)),
 ]
