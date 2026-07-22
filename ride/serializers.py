@@ -1,3 +1,8 @@
+from rest_framework import serializers
+from .models import Ride
+from user.serializers import UserSerializer
+from rideevent.serializers import RideEventSerializer
+
 class RideSerializer(serializers.ModelSerializer):
 
     rider = UserSerializer(

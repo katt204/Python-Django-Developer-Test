@@ -7,7 +7,7 @@ from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAuthenticated
 
 from .models import Ride
-from ride_events.models import RideEvent
+from rideevent.models import RideEvent
 from .serializers import RideSerializer
 
 
