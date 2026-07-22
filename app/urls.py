@@ -16,9 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.shortcuts import redirect
+
+def redirect_to_api(request, path=""):
+    return redirect("/api/")
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/", include("ride.urls")),
     path("api/", include("user.urls")),
+    path(
+        "<path:path>",
+        redirect_to_api
+    ),
 ]
