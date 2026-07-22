@@ -25,8 +25,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/", include("ride.urls")),
     path("api/", include("user.urls")),
-    path(
-        "<path:path>",
-        redirect_to_api
-    ),
+    path("", redirect_to_api),
+    path("<path:path>", redirect_to_api),
 ]
